@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatPattern {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 100px 100px, 50px 50px; }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M9 26c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8C11.1 18.4 10.2 18 9 18c-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8C6.9 25.6 7.8 26 9 26zm30 0c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8-.7-.8-1.7-1.2-2.8-1.2-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8.7.8 1.7 1.2 2.8 1.2zM24 48c1.2 0 2.1-.4 2.8-1.2.8-.7 1.2-1.7 1.2-2.8 0-1.2-.4-2.1-1.2-2.8-.7-.8-1.7-1.2-2.8-1.2-1.2 0-2.1.4-2.8 1.2-.8.7-1.2 1.7-1.2 2.8 0 1.2.4 2.1 1.2 2.8.7.8 1.7 1.2 2.8 1.2z' fill='%23ffffff' fill-opacity='0.8' fill-rule='evenodd'/%3E%3C/svg%3E"), 
+                            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23ffffff' fill-opacity='0.6'%3E%3Cpath d='M10 15h4v4h-4zm20 30h4v4h-4zm40-20h4v4h-4zM20 70h4v4h-4z'/%3E%3Cpath d='M9.5 10.5l3 3m-3 0l3-3m57.5 17.5l3 3m-3 0l3-3M26.5 42.5l3 3m-3 0l3-3' stroke='%23fff' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatPattern 25s linear infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .header-panel {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: 3px solid #8854C0;
+        }
+
+        .header-panel h1 {
+            font-size: 14pt;
+            color: #8854C0;
+            margin: 0;
+            font-weight: 900;
+        }
+
+        .alert-box {
+            background-color: #FFF3CD;
+            border: 3px solid #FFEBAA;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #E6B800;
+            text-align: center;
+            color: #856404;
+        }
+
+        .alert-box h2 {
+            margin: 0 0 8px 0;
+            font-size: 13pt;
+            font-weight: 900;
+            color: #D35400;
+        }
+
+        .alert-box p {
+            margin: 5px 0;
+            font-size: 10.5pt;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.06);
+            border: 3px solid #F1F2F6;
+            transition: transform 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 11.5pt;
+            color: #2C3E50;
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            background: #FFFFFF;
+            border: 3px solid #E4E7EB;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-size: 11pt;
+            font-weight: 700;
+            color: #4A5568;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #E4E7EB;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 0 #E4E7EB;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn.correct {
+            background-color: #00D26A !important;
+            border-color: #00A855 !important;
+            color: white !important;
+            box-shadow: 0 4px 0 #00A855 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #FF4757 !important;
+            border-color: #D63031 !important;
+            color: white !important;
+            box-shadow: 0 4px 0 #D63031 !important;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .shake-animation {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid #00C9A7;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            color: #00C9A7;
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+
+        .explanation-step {
+            font-size: 10pt;
+            color: #4A5568;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        
+        .explanation-step strong {
+            color: #2D3748;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 35px 0 50px 0;
+        }
+
+        .btn-submit {
+            background: #FDCB6E;
+            color: #2C3E50;
+            font-size: 14pt;
+            font-weight: 900;
+            padding: 12px 45px;
+            border: 4px solid #E6A115;
+            border-radius: 22px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #E6A115;
+            transition: all 0.1s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #E6A115;
+        }
+
+        .modal-result {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-result-content {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid #00C9A7;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .modal-score {
+            font-size: 28pt;
+            font-weight: 900;
+            color: #00C9A7;
+            margin: 12px 0;
+        }
+
+        .modal-comment {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #4A5568;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .modal-close-btn {
+            background: #00C9A7;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 11pt;
+            font-weight: 900;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #009E82;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <div class="header-panel">
+            <h1>Giáo viên tạo: Ms Lê Hằng English</h1>
+        </div>
+
+        <div class="alert-box">
+            <h2>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h2>
+            <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+            <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+            <p><strong>* Kéo tới đâu, làm tới đó! *</strong></p>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-container">
+            <button class="btn-submit" onclick="submitQuiz()">NỘP BÀI XEM ĐIỂM</button>
+        </div>
+    </div>
+
+    <div class="modal-result" id="result-modal">
+        <div class="modal-result-content">
+            <div style="font-size: 35pt;">🎉</div>
+            <div style="font-weight: 900; font-size: 15pt; color: #2C3E50;">KẾT QUẢ BÀI LÀM CỦA CON</div>
+            <div class="modal-score" id="modal-score-text">0/0</div>
+            <div class="modal-comment" id="modal-comment-text">Lời nhận xét từ cô...</div>
+            <button class="modal-close-btn" onclick="closeModal()">ĐÓNG XEM LẠI BÀI</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                id: 1,
+                question: "Look, the conservation volunteers ____ cheerfully in the sunshine all morning, unlike yesterday when they ____ to work in the rain.",
+                options: [
+                    { key: "A", text: "worked / are refusing" },
+                    { key: "B", text: "are working / were refusing" },
+                    { key: "C", text: "will be working / have refused" },
+                    { key: "D", text: "have been working / refused" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Nhìn kìa, những tình nguyện viên bảo tồn đã và đang làm việc một cách vui vẻ dưới ánh nắng suốt cả buổi sáng, không giống như ngày hôm qua khi họ từ chối làm việc dưới trời mưa.",
+                    step2: "A. đã làm (quá khứ) / đang từ chối; B. đang làm / đã đang từ chối; C. sẽ đang làm / đã từ chối; D. đã và đang làm liên tục / đã từ chối.",
+                    step3: "Vế đầu có từ hô 'Look' kèm trạng từ thời gian kéo dài 'all morning' ở hiện tại nên dùng thì Hiện tại hoàn thành tiếp diễn (have been working). Vế sau có mốc 'yesterday' xác định cụ thể nên dùng Quá khứ đơn (refused). Do đó phương án D là chính xác.",
+                    step4: "Các phương án A, B, C kết hợp sai quy tắc phối thì giữa bối cảnh hiện tại kéo dài và mốc thời gian lịch sử hôm qua."
+                }
+            },
+            {
+                id: 2,
+                question: "A: Is that your pure wool pullover in the washing machine? It ____ you know! – B: No, I ____ it several times in the machine already. I use the wool cycle and it’s fine.",
+                options: [
+                    { key: "A", text: "has shrunk / had washed" },
+                    { key: "B", text: "will shrink / washed" },
+                    { key: "C", text: "is going to shrink / have washed" },
+                    { key: "D", text: "is shrinking / have been washing" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "A: Có phải cái áo len chui đầu bằng len nguyên chất của cậu ở trong máy giặt không? Nó sẽ bị co lại đấy cậu biết mà! – B: Không đâu, tớ đã giặt nó vài lần trong máy rồi. Tớ dùng chu kỳ giặt đồ len và nó vẫn ổn.",
+                    step2: "A. đã co lại / đã giặt; B. sẽ co lại / đã giặt; C. chắc chắn sắp co lại / đã giặt xong; D. đang co lại / đã đang giặt.",
+                    step3: "Vế đầu đưa ra lời cảnh báo, dự đoán có căn cứ khách quan ngay trước mắt (áo len nguyên chất đang nằm trong máy giặt) nên dùng tương lai gần 'is going to shrink'. Vế sau có trạng từ 'already' diễn tả hành động đã hoàn tất tính đến hiện tại nên dùng Hiện tại hoàn thành 'have washed'. Chọn C.",
+                    step4: "Các phương án A, B, D sai vì dùng thì không thể hiện đúng tính chất dự đoán có căn cứ hoặc không khớp với trải nghiệm hiện tại hoàn thành."
+                }
+            },
+            {
+                id: 3,
+                question: "The weather conditions ____ throughout the day and now the ground officials are confident that the championship game ____ ahead.",
+                options: [
+                    { key: "A", text: "have been improving / will go" },
+                    { key: "B", text: "will be improving / will go" },
+                    { key: "C", text: "have improved / was going" },
+                    { key: "D", text: "are improving / has gone" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Điều kiện thời tiết đã liên tục được cải thiện trong suốt cả ngày và bây giờ các viên chức sân bãi tự tin rằng trận đấu tranh chức vô địch sẽ tiếp diễn.",
+                    step2: "A. đã và đang cải thiện / sẽ diễn ra; B. sẽ đang cải thiện / sẽ diễn ra; C. đã cải thiện xong / đã định diễn ra; D. đang cải thiện / đã diễn ra.",
+                    step3: "Vế đầu diễn tả hành động cải thiện bắt đầu từ quá khứ và diễn ra liên tục, kéo dài suốt cả ngày 'throughout the day' tạo nên kết quả tốt ở hiện tại nên dùng Hiện tại hoàn thành tiếp diễn (have been improving). Vế sau diễn tả dự đoán tương lai chắc chắn sau tính từ 'confident' nên dùng tương lai đơn 'will go'. Chọn A.",
+                    step4: "Loại B, C, D do sai bản chất kéo dài của hành động hoặc dùng thì quá khứ không phù hợp với mốc 'now' ở mệnh đề sau."
+                }
+            },
+            {
+                id: 4,
+                question: "Some of us will be needed tomorrow to finish the fence because, at this rate, two sections ____ unfinished when we ____ work tonight.",
+                options: [
+                    { key: "A", text: "have remained / stopped" },
+                    { key: "B", text: "are going to remain / will stop" },
+                    { key: "C", text: "are remaining / are stopping" },
+                    { key: "D", text: "will remain / stop" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Một số người trong chúng ta sẽ cần thiết vào ngày mai để hoàn thành hàng rào bởi vì, với tốc độ này, hai phần hàng rào sẽ vẫn chưa hoàn thành khi chúng ta dừng công việc tối nay.",
+                    step2: "A. đã duy trì / đã dừng; B. sắp sửa duy trì / sẽ dừng; C. đang duy trì / đang dừng; D. sẽ vẫn còn / dừng.",
+                    step3: "Vế đầu dự đoán một tình huống khách quan xảy ra trong tương lai dựa trên tốc độ hiện tại nên dùng tương lai đơn 'will remain'. Vế sau nằm trong mệnh đề trạng ngữ chỉ thời gian bắt đầu bằng liên từ 'when', theo nguyên tắc ngữ pháp chỉ dùng Hiện tại đơn 'stop' để biểu thị hành động tương lai. Chọn D.",
+                    step4: "Loại B vì lỗi dùng tương lai đơn 'will stop' ngay sau liên từ 'when'. Loại A và C sai hoàn toàn trục thời gian tương lai của câu."
+                }
+            },
+            {
+                id: 5,
+                question: "Decoupage, an art form that ____ in France during the 17th century, ____ cutting out designs and patterned materials and fastening them permanently to surface.",
+                options: [
+                    { key: "A", text: "has originated / will involve" },
+                    { key: "B", text: "originated / involves" },
+                    { key: "C", text: "was originating / is involving" },
+                    { key: "D", text: "is originating / was involving" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Decoupage, một hình thức nghệ thuật bắt nguồn từ Pháp vào thế kỷ 17, bao gồm việc cắt các thiết kế và vật liệu có hoa văn rồi gắn chúng cố định vào bề mặt.",
+                    step2: "A. đã bắt nguồn / sẽ bao gồm; B. đã bắt nguồn (quá khứ) / bao gồm (hiện tại); C. đang bắt nguồn / đang bao gồm; D. đang bắt nguồn / đã bao gồm.",
+                    step3: "Vế đầu chứa mốc lịch sử xác định đã chấm dứt hoàn toàn 'during the 17th century' nên chia Quá khứ đơn (originated). Vế sau diễn tả bản chất định nghĩa, một sự thật khoa học/nghệ thuật luôn đúng nên chia Hiện tại đơn (involves). Chọn B.",
+                    step4: "Loại A vì dùng hiện tại hoàn thành với mốc quá khứ rõ ràng. Loại C, D vì dùng sai thì tiếp diễn cho động từ trạng thái như 'involve'."
+                }
+            },
+            {
+                id: 6,
+                question: "They ____ so many hotels in the region in recent years that gradually they ____ the natural beauty of the area.",
+                options: [
+                    { key: "A", text: "were building / destroy" },
+                    { key: "B", text: "have built / are destroying" },
+                    { key: "C", text: "are building / have destroyed" },
+                    { key: "D", text: "have been building / destroyed" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Họ đã xây dựng quá nhiều khách sạn trong khu vực những năm gần đây đến nỗi họ đang dần làm hủy hoại vẻ đẹp tự nhiên của vùng này.",
+                    step2: "A. đã đang xây / phá hủy; B. đã xây xong / đang tàn phá; C. đang xây / đã tàn phá xong; D. đã và đang xây liên tục / đã tàn phá.",
+                    step3: "Cụm từ 'in recent years' (trong những năm gần đây) là dấu hiệu kinh điển của thì Hiện tại hoàn thành (have built). Hệ quả đang diễn ra từ từ đi kèm trạng từ 'gradually' nên chia Hiện tại tiếp diễn (are destroying). Chọn B.",
+                    step4: "Loại A, C, D vì lỗi cấu trúc phối hợp thì và không nhấn mạnh đúng xu hướng hành động của bối cảnh hiện tại."
+                }
+            },
+            {
+                id: 7,
+                question: "After she ____ to me for the fifth time, I ____ another word she said, and put an end to our friendship.",
+                options: [
+                    { key: "A", text: "has lied / don’t believe" },
+                    { key: "B", text: "has been lying / won’t believe" },
+                    { key: "C", text: "was lying / haven’t belonged" },
+                    { key: "D", text: "had lied / didn’t believe" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Sau khi cô ấy nói dối tôi lần thứ năm, tôi đã không tin thêm một lời nào cô ấy nói nữa, và chấm dứt tình bạn của chúng tôi.",
+                    step2: "A. đã nói dối / không tin; B. đã đang nói dối / sẽ không tin; C. đang nói dối / chưa từng tin; D. đã nói dối trước đó / đã không tin.",
+                    step3: "Hành động kết thúc tình bạn 'put an end' ở quá khứ đơn. Việc nói dối diễn ra và lặp lại 5 lần trước hành động này nên dùng Quá khứ hoàn thành (had lied). Việc không tin diễn ra ngay tiếp theo trong chuỗi quá khứ đơn (didn't believe). Chọn D.",
+                    step4: "Các đáp án A, B, C đều sử dụng các dạng thức của hiện tại/tương lai, không đồng bộ với từ kể chuyện quá khứ 'put' ở cuối câu."
+                }
+            },
+            {
+                id: 8,
+                question: "Since they ____ part in their first conservation volunteer week, they ____ on several projects with great pleasure.",
+                options: [
+                    { key: "A", text: "are taking / worked" },
+                    { key: "B", text: "take / will have worked" },
+                    { key: "C", text: "took / have worked" },
+                    { key: "D", text: "have been taking / work" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Kể từ khi họ tham gia vào tuần lễ tình nguyện viên bảo tồn đầu tiên, họ đã làm việc trong một số dự án với niềm vui lớn.",
+                    step2: "A. đang tham gia / đã làm; B. tham gia / sẽ đã làm; C. đã tham gia (mốc quá khứ) / đã làm việc (kéo dài đến nay); D. đã đang tham gia / làm việc.",
+                    step3: "Áp dụng cấu trúc chuẩn mực với Since: Mệnh đề chứa Since chia Quá khứ đơn (took) chỉ mốc bắt đầu. Mệnh đề chính chia Hiện tại hoàn thành (have worked). Chọn C.",
+                    step4: "Loại A, B, D vì cấu trúc thời gian không tuân thủ quy tắc kết hợp thì cố định của liên từ 'Since'."
+                }
+            },
+            {
+                id: 9,
+                question: "Asia ____ the world’s largest landmass and ____ just over half of the world’s people.",
+                options: [
+                    { key: "A", text: "has had / held" },
+                    { key: "B", text: "has / holds" },
+                    { key: "C", text: "was having / was holding" },
+                    { key: "D", text: "has been having / will hold" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Châu Á là lục địa lớn nhất thế giới và chiếm giữ hơn một nửa dân số thế giới.",
+                    step2: "A. đã từng có / đã chiếm; B. có / chiếm giữ; C. đã đang có / đã đang giữ; D. đã và đang có / sẽ nắm giữ.",
+                    step3: "Câu văn diễn đạt những sự thật hiển nhiên lâu dài, kiến thức địa lý cố định của thế giới nên cả hai động từ đều chia ở thì Hiện tại đơn tương ứng chủ ngữ ngôi thứ 3 số ít 'Asia' là 'has' và 'holds'. Chọn B.",
+                    step4: "Loại A, C, D vì việc dùng thì quá khứ hoặc tương lai sẽ làm sai lệch tính chất chân lý khách quan của sự thật địa lý này."
+                }
+            },
+            {
+                id: 10,
+                question: "I ____ to the bank during my lunch break today, but an old colleague ____ to visit us, so, naturally, I wanted to hear all the news.",
+                options: [
+                    { key: "A", text: "was going / came" },
+                    { key: "B", text: "went / is coming" },
+                    { key: "C", text: "have gone / was coming" },
+                    { key: "D", text: "am going / comes" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Tôi đã định đi đến ngân hàng trong giờ nghỉ trưa hôm nay, nhưng một người đồng nghiệp cũ đã đến thăm chúng tôi, vì vậy, một cách tự nhiên, tôi muốn nghe tất cả tin tức.",
+                    step2: "A. đã định đi / đã đến; B. đã đi / đang đến; C. đã đi / đã đang đến; D. đang đi / đến.",
+                    step3: "Động từ kết quả 'wanted' chia ở quá khứ đơn chỉ toàn bộ ngữ cảnh thuộc về quá khứ. Hành động 'was going' chỉ một dự định chưa kịp thực hiện thì bị hành động đột xuất khác là đồng nghiệp đến 'came' chen ngang thay đổi kế hoạch. Chọn A.",
+                    step4: "Loại B, C, D vì dùng các thì hiện tại tiếp diễn hoặc đơn lẻ, phá vỡ tính đồng bộ quá khứ của trục câu chuyện kể."
+                }
+            },
+            {
+                id: 11,
+                question: "Suddenly it ____ very foggy so we ____ compass bearings to find the right route down the mountain.",
+                options: [
+                    { key: "A", text: "had become / used" },
+                    { key: "B", text: "became / are using" },
+                    { key: "C", text: "becomes / will use" },
+                    { key: "D", text: "has become / had used" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Đột nhiên trời đã trở nên rất nhiều sương mù vì vậy chúng tôi đã sử dụng định vị la bàn để tìm con đường chính xác xuống núi.",
+                    step2: "A. đã trở nên trước đó / đã sử dụng; B. đã trở nên / đang sử dụng; C. trở nên / sẽ sử dụng; D. vừa mới trở nên / đã từng dùng.",
+                    step3: "Sự việc sương mù bao phủ diễn ra đột ngột và hoàn tất trước, tạo ra nguyên nhân buộc họ thực hiện hành động dùng la bàn ngay sau đó 'used' (quá khứ đơn). Kết hợp logic nhất là Quá khứ hoàn thành 'had become' phối hợp quá khứ đơn. Chọn A.",
+                    step4: "Loại B, C, D vì không đồng bộ thống nhất giữa mạch câu chuyện thám hiểm trong quá khứ và hiện tại."
+                }
+            },
+            {
+                id: 12,
+                question: "We’re looking after our neighbour’s dog as well as our own and it ____ two kilos of meat a day, so I ____ dog meat in bulk these days.",
+                options: [
+                    { key: "A", text: "is eating / bought" },
+                    { key: "B", text: "ate / have bought" },
+                    { key: "C", text: "was eating / have been buying" },
+                    { key: "D", text: "eats / am buying" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Chúng tôi đang chăm sóc con chó của người hàng xóm cũng như con chó của chính mình và nó ăn 2 kg thịt một ngày, vì vậy tôi đang mua thịt chó với số lượng lớn dạo gần đây.",
+                    step2: "A. đang ăn / đã mua; B. đã ăn / đã mua xong; C. đã đang ăn / đã và đang mua; D. ăn (thói quen) / đang mua (tạm thời).",
+                    step3: "Vế đầu diễn tả thói quen, đặc tính ăn uống cố định hàng ngày của chú chó nên dùng Hiện tại đơn 'eats'. Vế sau diễn tả xu hướng hành động mang tính chất tạm thời, đang xảy ra xung quanh thời điểm nói gắn liền với cụm từ nhận biết 'these days' nên dùng Hiện tại tiếp diễn 'am buying'. Chọn D.",
+                    step4: "Loại A, B, C vì lồng ghép các động từ quá khứ, mâu thuẫn trực tiếp với trạng thái đang trông chó ở hiện tại 'We're looking after'."
+                }
+            },
+            {
+                id: 13,
+                question: "By the end of this court session, the jury ____ all the witnesses and they ____ the courtroom to decide on a verdict.",
+                options: [
+                    { key: "A", text: "have been hearing / have left" },
+                    { key: "B", text: "have heard / are leaving" },
+                    { key: "C", text: "are hearing / leave" },
+                    { key: "D", text: "will have heard / will leave" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Tính đến cuối phiên tòa này, bồi thẩm đoàn sẽ đã lắng nghe tất cả các nhân chứng và họ sẽ rời khỏi phòng xử án để quyết định phán quyết.",
+                    step2: "A. đã đang nghe / đã rời đi; B. đã nghe xong / đang rời; C. đang nghe / rời khỏi; D. sẽ đã nghe xong / sẽ rời đi.",
+                    step3: "Cấu trúc chỉ thời gian 'By the end of + mốc tương lai' là dấu hiệu nhận biết đặc trưng không thể thay thế của thì Tương lai hoàn thành. Do đó vị trí đầu tiên phải dùng 'will have heard' để chỉ hành động hoàn tất trước mốc đó. Hành động kế tiếp chia tương lai đơn 'will leave'. Chọn D.",
+                    step4: "Loại A, B, C vì sử dụng các thì hiện thại, hoàn toàn sai nguyên tắc cấu trúc ngữ pháp chỉ tương lai của liên từ 'By'."
+                }
+            },
+            {
+                id: 14,
+                question: "I feel certain that her new travel agency ____ because she ____ a thorough market survey.",
+                options: [
+                    { key: "A", text: "is succeeding / will do" },
+                    { key: "B", text: "has succeeded / will have done" },
+                    { key: "C", text: "will succeed / has done" },
+                    { key: "D", text: "succeeded / has been doing" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Tôi cảm thấy chắc chắn rằng đại lý du lịch mới của cô ấy sẽ thành công bởi vì cô ấy đã thực hiện một cuộc khảo sát thị trường rất kỹ lưỡng.",
+                    step2: "A. đang thành công / sẽ làm; B. đã thành công / sẽ đã làm xong; C. sẽ thành công / đã làm xong; D. đã thành công / đã đang làm.",
+                    step3: "Sự thành công là lời dự đoán tương lai sau cụm từ nhận thức 'I feel certain' nên dùng 'will succeed'. Nguyên nhân dẫn đến việc này là cô ấy đã hoàn tất cuộc khảo sát trước đó trong thực tế nên dùng Hiện tại hoàn thành 'has done'. Chọn C.",
+                    step4: "Loại A, B, D vì đảo lộn trật tự logic hành động (không thể thành công trước rồi mới tiến hành đi làm khảo sát sau)."
+                }
+            },
+            {
+                id: 15,
+                question: "When Chilean separatist forces ____ an independent Chile in 1818, the vice-royalty of Peru ____ over Chile for almost three centuries.",
+                options: [
+                    { key: "A", text: "declared / had been ruling" },
+                    { key: "B", text: "has declared / was ruling" },
+                    { key: "C", text: "was declaring / has been ruling" },
+                    { key: "D", text: "had declared / will have ruled" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Khi các lực lượng ly khai Chile tuyên bố một nước Chile độc lập vào năm 1818, vương triều phó vương Peru đã cai trị Chile trong gần ba thế kỷ.",
+                    step2: "A. đã tuyên bố / đã và đang cai trị trước đó; B. đã tuyên bố / đang cai trị; C. đang tuyên bố / đã đang cai trị; D. đã tuyên bố trước đó / sẽ đã cai trị.",
+                    step3: "Mốc thời gian lịch sử 'in 1818' xác định rõ sự việc tuyên bố diễn ra tại điểm cụ thể chia Quá khứ đơn (declared). Hành động cai trị diễn ra liên tục, kéo dài suốt 3 thế kỷ trước mốc quá khứ đó nên chia Quá khứ hoàn thành tiếp diễn (had been ruling). Chọn A.",
+                    step4: "Loại B, C, D vì dùng sai thì hiện tại hoặc tương lai không phù hợp với bản chất sự kiện lịch sử thế kỷ 19."
+                }
+            },
+            {
+                id: 16,
+                question: "I ____ some chicken curry earlier and ____ Richard and Kate to stay for dinner, but just then I remembered that they were both vegetarian.",
+                options: [
+                    { key: "A", text: "was going to cook / have asked" },
+                    { key: "B", text: "cooked / will have asked" },
+                    { key: "C", text: "had cooked / was going to ask" },
+                    { key: "D", text: "have cooked / had asked" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Tôi đã nấu món cà ri gà trước đó và đã định mời Richard và Kate ở lại dùng bữa tối, nhưng ngay lúc đó tôi nhớ ra rằng cả hai người họ đều là người ăn chay.",
+                    step2: "A. đã định nấu / đã mời; B. đã nấu / sẽ đã mời; C. đã nấu xong trước đó / đã định bụng mời; D. đã nấu / đã từng mời.",
+                    step3: "Từ 'remembered' chia ở quá khứ đơn làm chuẩn định vị. Hành động nấu ăn đã xong từ trước đó 'earlier' chia Quá khứ hoàn thành (had cooked). Ý định định mời họ ăn tối diễn ra trong đầu nhưng chưa kịp thực hiện thì bị cắt ngang chia quá khứ dự định 'was going to ask'. Chọn C.",
+                    step4: "Loại A, B, D vì vi phạm thứ tự trước sau của chuỗi hành động xảy ra trước mốc quá khứ 'remembered'."
+                }
+            },
+            {
+                id: 17,
+                question: "I expect you ____ from school by this time next year and ____ for a job.",
+                options: [
+                    { key: "A", text: "have graduated / will have looked" },
+                    { key: "B", text: "are graduating / have been looking" },
+                    { key: "C", text: "will have graduated / will be looking" },
+                    { key: "D", text: "graduate / will have been looking" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Thầy mong rằng con sẽ đã tốt nghiệp trường học vào thời điểm này năm sau và sẽ đang tìm kiếm một công việc.",
+                    step2: "A. đã tốt nghiệp / sẽ đã tìm; B. đang tốt nghiệp / đã đang tìm; C. sẽ đã tốt nghiệp xong / sẽ đang tìm; D. tốt nghiệp / sẽ đã và đang tìm.",
+                    step3: "Cụm trạng từ thời gian 'by this time next year' (vào thời điểm này năm sau) chỉ một hành động sẽ hoàn tất trước một mốc cụ thể trong tương lai nên chia Tương lai hoàn thành 'will have graduated'. Hành động tìm việc sau đó sẽ đang diễn ra tại thời điểm tương lai đó nên dùng Tương lai tiếp diễn 'will be looking'. Chọn C.",
+                    step4: "Loại A, B, D vì dùng sai cấu trúc ngữ pháp bắt buộc đi với cụm từ mốc thời gian hoàn tất tương lai 'by this time'."
+                }
+            },
+            {
+                id: 18,
+                question: "Our Spanish teacher ____ very slowly and clearly to us at the moment because we ____ very far in the language yet.",
+                options: [
+                    { key: "A", text: "talks / aren’t progressing" },
+                    { key: "B", text: "is talking / haven’t progressed" },
+                    { key: "C", text: "has been talking / weren’t progressing" },
+                    { key: "D", text: "will be talking / don’t progress" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Giáo viên tiếng Tây Ban Nha của chúng tôi hiện tại đang nói rất chậm và rõ ràng với chúng tôi bởi vì chúng tôi vẫn chưa tiến bộ được xa với ngôn ngữ này.",
+                    step2: "A. nói / đang không tiến bộ; B. đang nói / chưa từng tiến bộ (tính tới nay); C. đã đang nói / đã không tiến bộ; D. sẽ đang nói / không tiến bộ.",
+                    step3: "Dấu hiệu 'at the moment' yêu cầu chia Hiện tại tiếp diễn 'is talking'. Vế sau chứa trạng từ phủ định cuối câu 'yet' (vẫn chưa) yêu cầu chia thì Hiện tại hoàn thành 'haven't progressed'. Sự kết hợp ở đáp án B là hoàn hảo.",
+                    step4: "Loại A, C, D vì dùng các thì đơn lẻ, quá khứ hoặc tương lai hoàn toàn lệch pha với các dấu hiệu nhận biết thời gian rõ ràng ở hiện tại."
+                }
+            },
+            {
+                id: 19,
+                question: "Before the potato blight ____ Ireland in the 1840s, most Irish people ____ on a subsistence diet of potatoes.",
+                options: [
+                    { key: "A", text: "was striking / relied" },
+                    { key: "B", text: "has struck / relies" },
+                    { key: "C", text: "had struck / has relied" },
+                    { key: "D", text: "struck / had relied" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Trước khi nạn dịch bệnh khoai tây tấn công Ireland vào những năm 1840, hầu hết người dân Ireland đã sống dựa vào một chế độ ăn uống tự cấp tự túc bằng khoai tây.",
+                    step2: "A. đang tấn công / đã dựa vào; B. đã tấn công / dựa vào; C. đã tấn công trước đó / đã dựa vào; D. đã tấn công (mốc) / đã từng dựa vào trước đó.",
+                    step3: "Áp dụng cấu trúc trật tự thời gian trước sau với liên từ Before: Before + Quá khứ đơn, Quá khứ hoàn thành. Hành động tấn công chia quá khứ đơn (struck), hành động người dân ăn khoai tây duy trì trước đó chia Quá khứ hoàn thành (had relied). Chọn D.",
+                    step4: "Loại A, B, C vì vi phạm quy tắc logic thứ tự trước sau của các hành động lịch sử xảy ra trong quá khứ."
+                }
+            },
+            {
+                id: 20,
+                question: "Between the years 1846 and 1851, one million Irish men and women ____ to death and 1.6 million ____ to the USA.",
+                options: [
+                    { key: "A", text: "had been starving / have emigrated" },
+                    { key: "B", text: "have been starving / emigrate" },
+                    { key: "C", text: "starved / emigrated" },
+                    { key: "D", text: "had starved / will have emigrated" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Trong khoảng thời gian từ năm 1846 đến năm 1851, một triệu đàn ông và phụ nữ Ireland đã chết đói và 1,6 triệu người đã di cư sang Mỹ.",
+                    step2: "A. đã đang chết đói / đã di cư; B. đang chết đói / di cư; C. đã chết đói / đã di cư (quá khứ đơn); D. đã chết đói / sẽ đã di cư.",
+                    step3: "Cụm thời gian 'Between the years 1846 and 1851' xác định rõ một khoảng thời gian đóng kín, trọn vẹn trong lịch sử quá khứ. Các hành động liệt kê song hành diễn ra trong giai đoạn này đều chia ở thì Quá khứ đơn: 'starved' và 'emigrated'. Chọn C.",
+                    step4: "Loại A, B, D vì đưa các biến thể tiếp diễn, hoàn thành hoặc tương lai vào một chuỗi sự thật lịch sử đã chấm dứt hoàn toàn."
+                }
+            },
+            {
+                id: 21,
+                question: "Bangladesh ____ independence from Pakistan in 1971 and ever since the assassination of the first prime minister in 1974, the military ____ the country’s government.",
+                options: [
+                    { key: "A", text: "has gained / were dominating" },
+                    { key: "B", text: "had gained / are dominating" },
+                    { key: "C", text: "gained / have dominated" },
+                    { key: "D", text: "was gaining / dominate" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Bangladesh đã giành độc lập từ Pakistan vào năm 1971 và kể từ vụ ám sát vị thủ tướng đầu tiên vào năm 1974, quân đội đã thống trị chính phủ đất nước.",
+                    step2: "A. đã giành / đã đang thống trị; B. đã giành trước đó / đang thống trị; C. đã giành (quá khứ) / đã thống trị (đến nay); D. đang giành / thống trị.",
+                    step3: "Sự kiện năm 'in 1971' là mốc quá khứ xác định chia Quá khứ đơn (gained). Vế sau có trạng từ nối thời gian 'ever since' (kể từ đó cho tới nay) yêu cầu bắt buộc chia thì Hiện tại hoàn thành (have dominated). Chọn C.",
+                    step4: "Loại A, B, D vì chia sai nguyên tắc ngữ pháp của dấu hiệu thời gian cố định và hệ quả hành động kéo dài liên tục."
+                }
+            },
+            {
+                id: 22,
+                question: "Over the recent years, alcoholism ____ a leading cause of death of the young adult population in the USA. This statistic ____ deaths from drunken driving and fires started by carelessly dropped cigarettes.",
+                options: [
+                    { key: "A", text: "becomes / included" },
+                    { key: "B", text: "was becoming / will include" },
+                    { key: "C", text: "is becoming / is including" },
+                    { key: "D", text: "has become / includes" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Trong những năm gần đây, nạn nghiện rượu đã trở thành một nguyên nhân gây tử vong hàng đầu ở dân số trưởng thành trẻ tuổi tại Mỹ. Số liệu thống kê này bao gồm các trường hợp tử vong do lái xe khi say rượu và hỏa hoạn bắt đầu do thuốc lá rơi bất cẩn.",
+                    step2: "A. trở thành / đã bao gồm; B. đã đang trở thành / sẽ bao gồm; C. đang trở thành / đang bao gồm; D. đã trở thành / bao gồm (hiện tại đơn).",
+                    step3: "Cụm trạng ngữ 'Over the recent years' chỉ quá trình kéo dài đến hiện tại nên chia Hiện tại hoàn thành 'has become'. Vế sau diễn đạt bản chất nội dung chứa đựng trong số liệu thống kê khách quan luôn đúng nên chia Hiện tại đơn 'includes'. Chọn D.",
+                    step4: "Loại A, B, C vì dùng sai dấu hiệu hoàn thành hoặc dùng thể tiếp diễn với động từ trạng thái 'include' (không chia tiếp diễn)."
+                }
+            },
+            {
+                id: 23,
+                question: "Some of the workers ____ the peaches while the others ____ them in wooden boxes.",
+                options: [
+                    { key: "A", text: "are picking / will place" },
+                    { key: "B", text: "were picking / were placing" },
+                    { key: "C", text: "have been picking / placed" },
+                    { key: "D", text: "picked / have been placing" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Một số công nhân đang hái những quả đào trong khi những người khác đang xếp chúng vào các hộp gỗ.",
+                    step2: "A. đang hái / sẽ xếp; B. đang hái / đang xếp (quá khứ song song); C. đã đang hái / đã xếp; D. đã hái / đã đang xếp.",
+                    step3: "Liên từ 'while' diễn tả hai hành động kéo dài xảy ra đồng thời cùng một lúc làm bối cảnh cho nhau. Ngữ cảnh mô tả một hoạt động lao động trong quá khứ nên cả hai vị trí đều chia Quá khứ tiếp diễn: 'were picking' và 'were placing'. Chọn B.",
+                    step4: "Các phương án A, C, D lệch pha về mặt phối hợp các thì, không tạo thành tính đồng thời hợp logic."
+                }
+            },
+            {
+                id: 24,
+                question: "Although manufacturers ____ electric cars as prototypes for a number of years now, it will be a long time before they ____ common.",
+                options: [
+                    { key: "A", text: "produced / are becoming" },
+                    { key: "B", text: "have been producing / become" },
+                    { key: "C", text: "produce / will become" },
+                    { key: "D", text: "were producing / will have become" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Mặc dù các nhà sản xuất đã và đang sản xuất ô tô điện dưới dạng nguyên mẫu được một số năm nay, nhưng còn lâu nữa chúng mới trở nên phổ biến.",
+                    step2: "A. đã sản xuất / đang trở nên; B. đã và đang sản xuất liên tục / trở nên; C. sản xuất / sẽ trở nên; D. đã đang sản xuất / sẽ đã trở nên.",
+                    step3: "Cụm 'for a number of years now' (được một số năm nay rồi) nhấn mạnh hành động liên tục từ quá khứ đến hiện tại nên dùng Hiện tại hoàn thành tiếp diễn 'have been producing'. Mệnh đề sau liên từ chỉ thời gian 'before' chỉ hành động tương lai phải chia ở Hiện tại đơn 'become'. Chọn B.",
+                    step4: "Loại A, C, D vì lỗi dùng sai thì hoàn thành tiếp diễn hoặc vi phạm quy tắc dùng tương lai sau các liên từ chỉ thời gian."
+                }
+            },
+            {
+                id: 25,
+                question: "Between 1607 and 1733, Englishmen ____ thirteen colonies along the east coast of North America and by 1750, nearly two million men, women and children ____ in these colonies.",
+                options: [
+                    { key: "A", text: "have been establishing / lived" },
+                    { key: "B", text: "established / had been living" },
+                    { key: "C", text: "had established / will have lived" },
+                    { key: "D", text: "have established / had lived" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Từ năm 1607 đến năm 1733, người Anh đã thành lập mười ba thuộc địa dọc theo bờ biển phía đông của Bắc Mỹ và tính đến năm 1750, gần hai triệu đàn ông, phụ nữ và trẻ em đã và đang sinh sống tại các thuộc địa này.",
+                    step2: "A. đã và đang thành lập / đã sống; B. đã thành lập (quá khứ đơn) / đã đang sống trước đó; C. đã thành lập trước đó / sẽ đã sống; D. đã thành lập / đã từng sống.",
+                    step3: "Giai đoạn lịch sử xác định chia Quá khứ đơn (established). Mệnh đề sau có 'by 1750' (tính đến năm 1750) chỉ một hành động diễn ra liên tục kéo dài trước một mốc thời gian quá khứ nên chia Quá khứ hoàn thành tiếp diễn (had been living). Chọn B.",
+                    step4: "Loại A, C, D do sai bối cảnh trục thời gian lịch sử hoặc chia nhầm sang các thì tương lai, hiện tại hoàn thành."
+                }
+            },
+            {
+                id: 26,
+                question: "I ____ some wood for the fire while you ____ the salad.",
+                options: [
+                    { key: "A", text: "will fetch / prepare" },
+                    { key: "B", text: "fetch / are preparing" },
+                    { key: "C", text: "am fetching / will prepare" },
+                    { key: "D", text: "have fetched / prepared" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Tớ sẽ đi lấy một ít củi cho bếp lửa trong khi cậu chuẩn bị món salad nhé.",
+                    step2: "A. sẽ đi lấy / chuẩn bị; B. đi lấy / đang chuẩn bị; C. đang đi lấy / sẽ chuẩn bị; D. đã lấy xong / đã chuẩn bị.",
+                    step3: "Mệnh đề chính đưa ra lời đề nghị, quyết định tự nguyện ngay lúc nói dùng Tương lai đơn 'will fetch'. Mệnh đề trạng ngữ chỉ thời gian đi sau liên từ 'while' chỉ hành động tương lai song hành quy đổi chia Hiện tại đơn 'prepare'. Chọn A.",
+                    step4: "Loại B, C, D vì dùng tương lai đơn 'will prepare' trong mệnh đề thời gian là sai ngữ pháp nghiêm trọng."
+                }
+            },
+            {
+                id: 27,
+                question: "By the 16th century, Austria ____ so large that its emperor ____ all of modern Austria, Belgium, the Netherlands, Czechoslovakia, Hungary and Spain as well as parts of Italy and Yugoslavia.",
+                options: [
+                    { key: "A", text: "has become / ruled" },
+                    { key: "B", text: "was becoming / has ruled" },
+                    { key: "C", text: "was going to become / rule" },
+                    { key: "D", text: "had become / was ruling" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Tính đến thế kỷ 16, nước Áo đã trở nên lớn mạnh đến mức hoàng đế của nó cai trị toàn bộ nước Áo hiện đại, Bỉ, Hà Lan, Tiệp Khắc, Hungary và Tây Ban Nha cũng như các phần của Ý và Nam Tư.",
+                    step2: "A. đã trở thành / đã cai trị; B. đang trở thành / đã từng cai trị; C. đã định trở thành / cai trị; D. đã trở thành trước đó / đã đang cai trị.",
+                    step3: "Có dấu hiệu 'By + mốc quá khứ' (By the 16th century) diễn tả hành động xảy ra và hoàn tất trước mốc đó nên chia Quá khứ hoàn thành 'had become'. Việc hoàng đế thực hiện quyền cai trị là trạng thái tiếp diễn kéo dài ổn định trong bối cảnh lịch sử đó dùng 'was ruling'. Chọn D.",
+                    step4: "Loại A, B, C vì vi phạm quy tắc phối thì hoàn thành quá khứ đi kèm với mốc giới hạn bắt đầu bằng 'By'."
+                }
+            },
+            {
+                id: 28,
+                question: "The earthworm, which ____ neither lungs nor gills, ____ through its skin.",
+                options: [
+                    { key: "A", text: "has had / is breathing" },
+                    { key: "B", text: "was having / breathed" },
+                    { key: "C", text: "will have / was breathing" },
+                    { key: "D", text: "has / breathes" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Giun đất, loài sinh vật không có cả phổi lẫn mang, hô hấp thông qua da của nó.",
+                    step2: "A. đã từng có / đang hô hấp; B. đã đang có / đã hô hấp; C. sẽ có / đã đang hô hấp; D. có / hô hấp (hiện tại đơn).",
+                    step3: "Câu văn diễn tả một đặc điểm sinh học, sự thật khoa học hiển nhiên luôn luôn đúng trong tự nhiên nên cả hai vị trí đều phải chia ở thì Hiện tại đơn ứng với chủ ngữ số ít là 'has' và 'breathes'. Chọn D.",
+                    step4: "Loại A, B, C vì việc chuyển dịch sang các thì quá khứ hay tương lai làm đánh mất tính chất chân lý khách quan của sự thật sinh học."
+                }
+            },
+            {
+                id: 29,
+                question: "The athletes ____ for exactly three months by the time the races ____ due to start.",
+                options: [
+                    { key: "A", text: "have been training / will be" },
+                    { key: "B", text: "will have been training / are" },
+                    { key: "C", text: "are training / were" },
+                    { key: "D", text: "had trained / have been" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Các vận động viên sẽ đã tập luyện được chính xác ba tháng tính đến thời điểm các cuộc đua bắt đầu khởi tranh.",
+                    step2: "A. đã đang tập luyện / sẽ là; B. sẽ đã và đang tập luyện liên tục / là (hiện tại); C. đang tập luyện / đã là; D. đã tập luyện xong / đã là.",
+                    step3: "Áp dụng cấu trúc tương lai với liên từ By the time: By the time + Hiện tại đơn, Tương lai hoàn thành tiếp diễn (nhấn mạnh tính liên tục của khoảng thời gian 'for exactly three months'). Vì vậy cặp động từ phù hợp là 'will have been training' và 'are'. Chọn B.",
+                    step4: "Loại A, C, D vì không áp dụng đúng công thức phối hợp thì giả định tương lai có giới hạn thời gian đi kèm 'By the time'."
+                }
+            },
+            {
+                id: 30,
+                question: "Adolescence, the process of changing from a child into an adult, usually ____ sometime between the ages of 11 and 14 and ____ for approximately six to ten years.",
+                options: [
+                    { key: "A", text: "occurs / continues" },
+                    { key: "B", text: "will occur / continued" },
+                    { key: "C", text: "occurs / was continuing" },
+                    { key: "D", text: "occurred / will have continued" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Tuổi vị thành niên, quá trình thay đổi từ một đứa trẻ thành người lớn, thường xảy ra vào khoảng từ 11 đến 14 tuổi và kéo dài trong khoảng sáu đến mười năm.",
+                    step2: "A. xảy ra / kéo dài (hiện tại đơn); B. sẽ xảy ra / đã kéo dài; C. xảy ra / đã đang kéo dài; D. đã xảy ra / sẽ đã kéo dài.",
+                    step3: "Mệnh đề chứa trạng từ tần suất đặc trưng 'usually' chỉ quy luật phát triển tự nhiên, một sự thật khoa học hiển nhiên về sinh lý học con người nên cả hai động từ đều chia ở thì Hiện tại đơn số ít: 'occurs' và 'continues'. Chọn A.",
+                    step4: "Loại B, C, D vì dùng sai bối cảnh thì tiếp diễn hoặc tương lai hoàn thành, làm sai bản chất quy luật hiển nhiên."
+                }
+            },
+            {
+                id: 31,
+                question: "I ____ Malcolm in his car, but he ____ the traffic and didn’t see me.",
+                options: [
+                    { key: "A", text: "was seeing / watches" },
+                    { key: "B", text: "have seen / is watching" },
+                    { key: "C", text: "saw / was watching" },
+                    { key: "D", text: "am seeing / watched" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Tôi đã nhìn thấy Malcolm ở trong ô tô của anh ấy, nhưng anh ấy đang mải quan sát giao thông và đã không nhìn thấy tôi.",
+                    step2: "A. đã đang thấy / quan sát; B. vừa mới thấy / đang quan sát; C. đã nhìn thấy (ngắn) / đang quan sát (nền); D. đang thấy / đã quan sát.",
+                    step3: "Động từ kể chuyện quá khứ 'didn't see' làm chuẩn. Hành động anh ấy mải tập trung nhìn đường lái xe là hành động kéo dài làm nền nên chia Quá khứ tiếp diễn (was watching). Hành động tôi chợt trông thấy anh ấy là hành động ngắn chen ngang chia Quá khứ đơn (saw). Chọn C.",
+                    step4: "Loại A, B, D vì động từ giác quan nhận thức như 'see' không dùng dạng tiếp diễn trong ngữ cảnh này và sai hệ thống phối hợp thì quá khứ."
+                }
+            },
+            {
+                id: 32,
+                question: "Tim ____ a master’s degree as soon as he ____ to Canada.",
+                options: [
+                    { key: "A", text: "has begun / is returning" },
+                    { key: "B", text: "began / returned" },
+                    { key: "C", text: "is beginning / returned" },
+                    { key: "D", text: "was beginning / returns" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Tim đã bắt đầu học bằng thạc sĩ ngay sau khi anh ấy quay trở lại Canada.",
+                    step2: "A. vừa bắt đầu / đang quay lại; B. đã bắt đầu / đã quay lại (quá khứ đơn); C. đang bắt đầu / đã quay lại; D. đã đang bắt đầu / quay lại.",
+                    step3: "Diễn tả chuỗi hành động xảy ra liên tiếp nối đuôi nhau trong quá khứ sau liên từ 'as soon as' (ngay sau khi). Cả hai hành động đều được chia ở thì Quá khứ đơn: 'began' và 'returned'. Chọn B.",
+                    step4: "Loại A, C, D vì phá vỡ cấu trúc đồng bộ thời gian của chuỗi hành động kể chuyện liên tiếp trong quá khứ."
+                }
+            },
+            {
+                id: 33,
+                question: "Ratchel ____ up smoking four years ago and she ____ a cigarette since.",
+                options: [
+                    { key: "A", text: "was giving / doesn’t smoke" },
+                    { key: "B", text: "has given / wasn’t smoking" },
+                    { key: "C", text: "gave / hasn’t smoked" },
+                    { key: "D", text: "has given / didn’t smoke" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Ratchel đã từ bỏ hút thuốc cách đây bốn năm và cô ấy đã không hút một điếu thuốc nào kể từ đó.",
+                    step2: "A. đã đang bỏ / không hút; B. đã bỏ / đã đang không hút; C. đã bỏ (quá khứ đơn) / chưa từng hút (hiện tại hoàn thành); D. đã bỏ / đã không hút.",
+                    step3: "Vế đầu chứa cụm từ thời gian xác định 'four years ago' yêu cầu chia Quá khứ đơn (gave). Vế sau chứa liên từ 'since' đóng vai trò mốc thời gian kéo dài tới nay yêu cầu chia Hiện tại hoàn thành phủ định (hasn't smoked). Chọn C.",
+                    step4: "Loại A, B, D do nhận diện và phân chia sai chức năng ngữ pháp của hai dấu hiệu thời gian vô cùng điển hình 'ago' và 'since'."
+                }
+            },
+            {
+                id: 34,
+                question: "Last year Sonny ____ four miles each morning before breakfast, but he ____ around the block each morning instead since his heart attack.",
+                options: [
+                    { key: "A", text: "ran / has been walking" },
+                    { key: "B", text: "has run / has walked" },
+                    { key: "C", text: "has been running / walks" },
+                    { key: "D", text: "was running / walked" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Năm ngoái Sonny đã chạy bộ bốn dặm mỗi buổi sáng trước khi ăn sáng, nhưng anh ấy đã và đang đi bộ xung quanh khu nhà mỗi sáng thay thế kể từ khi bị đau tim.",
+                    step2: "A. đã chạy (quá khứ đơn) / đã đang đi bộ (hoàn thành tiếp diễn); B. vừa chạy / đã đi bộ; C. đã đang chạy / đi bộ; D. đã đang chạy / đã đi bộ.",
+                    step3: "Vế một chứa mốc thời gian cũ đã chấm dứt hẳn 'Last year' diễn tả thói quen cũ chia Quá khứ đơn (ran). Vế hai có liên từ chỉ mốc khởi đầu một thói quen mới duy trì đến hiện tại 'since his heart attack' nên chia Hiện tại hoàn thành tiếp diễn (has been walking). Chọn A.",
+                    step4: "Loại B, C, D vì dùng sai dạng thức quá khứ hoặc không đáp ứng chính xác công thức ngữ pháp đi với liên từ 'since'."
+                }
+            },
+            {
+                id: 35,
+                question: "I ____ a brace on my teeth as a child, but I didn’t like it.",
+                options: [
+                    { key: "A", text: "was wearing" },
+                    { key: "B", text: "have worn" },
+                    { key: "C", text: "wore" },
+                    { key: "D", text: "have been wearing" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Tôi đã đeo niềng răng khi còn là một đứa trẻ, nhưng tôi đã không thích nó.",
+                    step2: "A. đã đang đeo; B. đã từng đeo; C. đã đeo (quá khứ đơn); D. đã và đang đeo liên tục.",
+                    step3: "Cụm từ chỉ thời gian 'as a child' (khi còn là một đứa trẻ) xác định sự việc diễn ra và kết thúc hoàn toàn trong tuổi thơ quá khứ, đi kèm mệnh đề quá khứ đơn tương ứng 'didn't like'. Do đó động từ chính phải chia Quá khứ đơn 'wore'. Chọn C.",
+                    step4: "Loại A, B, D vì các thì hoàn thành hoặc tiếp diễn không phù hợp để diễn tả một sự thật cố định đã đóng lại trong quá khứ."
+                }
+            },
+            {
+                id: 36,
+                question: "I ____ an extra part-time job last week as we ____ the money.",
+                options: [
+                    { key: "A", text: "was starting / have needed" },
+                    { key: "B", text: "start / needed" },
+                    { key: "C", text: "have started / were needing" },
+                    { key: "D", text: "started / need" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Tôi đã bắt đầu một công việc bán thời gian làm thêm vào tuần trước vì chúng tôi cần tiền.",
+                    step2: "A. đã đang bắt đầu / vừa mới cần; B. bắt đầu / đã cần; C. vừa mới bắt đầu / đã đang cần; D. đã bắt đầu (quá khứ) / cần (hiện tại/trạng thái).",
+                    step3: "Trạng từ thời gian 'last week' (tuần trước) xác định hành động khởi đầu chia Quá khứ đơn (started). Vì đáp án D chứa từ quá khứ đơn duy nhất khớp với 'last week' ở vị trí đầu nên ta lựa chọn phương án này phù hợp nhất với cấu trúc câu.",
+                    step4: "Loại A, C vì dùng hiện tại hoàn thành hoặc thể tiếp diễn đối với động từ chỉ trạng thái cảm xúc, sở hữu 'need' (không chia tiếp diễn)."
+                }
+            },
+            {
+                id: 37,
+                question: "As my son ____ down by the river, I ____ his room thoroughly.",
+                options: [
+                    { key: "A", text: "fishes / have cleaned" },
+                    { key: "B", text: "is fishing / cleaned" },
+                    { key: "C", text: "fished / have been cleaning" },
+                    { key: "D", text: "was fishing / cleaned" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Trong khi con trai tôi đang câu cá ở dưới bờ sông, tôi đã dọn dẹp phòng của nó một cách kỹ lưỡng.",
+                    step2: "A. câu cá / vừa mới dọn; B. đang câu / đã dọn; C. đã câu / đã và đang dọn; D. đang câu (quá khứ nền) / đã dọn xong.",
+                    step3: "Liên từ 'As' đóng vai trò tương đương như 'While'. Hành động câu cá diễn ra kéo dài làm nền bối cảnh chia Quá khứ tiếp diễn (was fishing). Hành động người mẹ dọn dẹp hoàn thành trọn vẹn trong khoảng thời gian đó chia Quá khứ đơn (cleaned). Chọn D.",
+                    step4: "Loại A, B, C vì phối hợp sai lệch, bất đối xứng giữa các trục thời gian hiện tại và quá khứ."
+                }
+            },
+            {
+                id: 38,
+                question: "We ____ in Cornwall for two weeks last summer. Since then, we ____ a holiday by the sea.",
+                options: [
+                    { key: "A", text: "stayed / haven’t had" },
+                    { key: "B", text: "are staying / don’t have" },
+                    { key: "C", text: "were staying / didn’t have" },
+                    { key: "D", text: "have stayed / weren’t having" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Chúng tôi đã ở Cornwall trong hai tuần vào mùa hè năm ngoái. Kể từ đó, chúng tôi chưa có một kỳ nghỉ nào ở bên bờ biển cả.",
+                    step2: "A. đã ở (quá khứ) / chưa từng có (hiện tại hoàn thành); B. đang ở / không có; C. đã đang ở / đã không có; D. vừa mới ở / đã đang không có.",
+                    step3: "Vế đầu chứa cụm thời gian quá khứ rõ ràng 'last summer' nên chia Quá khứ đơn (stayed). Vế hai chứa từ nối 'Since then' (Kể từ đó đến nay) biểu thị trải nghiệm kéo dài chạm mốc hiện tại nên chia Hiện tại hoàn thành phủ định (haven't had). Chọn A.",
+                    step4: "Loại B, C, D vì dùng sai dạng thức phối thì kinh điển đi liền với hai mốc trạng từ nhận biết đối lập 'last summer' và 'since then'."
+                }
+            },
+            {
+                id: 39,
+                question: "One of the straps on the baby’s pram ____ quite thin, so we ____ to replace it.",
+                options: [
+                    { key: "A", text: "wore / decide" },
+                    { key: "B", text: "wears / have decided" },
+                    { key: "C", text: "had worn / decided" },
+                    { key: "D", text: "is wearing / were deciding" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Một trong những dây đai trên xe đẩy của em bé đã bị mòn khá mỏng, vì vậy chúng tôi đã quyết định thay thế nó.",
+                    step2: "A. đã mòn / quyết định (hiện tại); B. mòn / vừa quyết định xong; C. đã mòn trước đó (quá khứ hoàn thành) / đã quyết định (quá khứ đơn); D. đang mòn / đã đang quyết định.",
+                    step3: "Xét tính trước sau của hành động trong quá khứ: Việc dây đai bị bào mòn mỏng đi xảy ra và hoàn tất trước, dẫn đến kết quả là hành động quyết định thay thế 'decided' (quá khứ đơn) diễn ra sau. Do đó vị trí đầu chia Quá khứ hoàn thành 'had worn'. Chọn C.",
+                    step4: "Loại A, B, D vì đảo lộn trật tự nguyên nhân kết quả hoặc dùng thì hiện tại sai ngữ cảnh."
+                }
+            },
+            {
+                id: 40,
+                question: "This time last year, his business ____ a reasonable profit, but now, because of that management, he ____ to keep it going.",
+                options: [
+                    { key: "A", text: "has made / has struggled" },
+                    { key: "B", text: "made / was struggling" },
+                    { key: "C", text: "has been making / struggles" },
+                    { key: "D", text: "was making / is struggling" }
+                ],
+                correct: "D",
+                explanation: {
+                    step1: "Vào thời điểm này năm ngoái, doanh nghiệp của anh ấy đang tạo ra một khoản lợi nhuận hợp lý, nhưng bây giờ, vì sự quản lý đó, anh ấy đang phải vật lộn để duy trì nó hoạt động.",
+                    step2: "A. vừa tạo ra / vừa vật lộn; B. đã tạo / đã đang vật lộn; C. đã và đang tạo / vật lộn; D. đang tạo ra (quá khứ tiếp diễn) / đang vật lộn (hiện tại tiếp diễn).",
+                    step3: "Cụm từ chỉ thời điểm cụ thể trong quá khứ 'This time last year' yêu cầu chia thì Quá khứ tiếp diễn 'was making'. Vế sau chứa từ chỉ hiện tại 'but now' diễn tả trạng thái tương phản đang diễn ra nên dùng Hiện tại tiếp diễn 'is struggling'. Chọn D.",
+                    step4: "Loại A, B, C vì không phân bổ chính xác hai trạng thái đang xảy ra tại hai thời điểm đối lập quá khứ và hiện tại."
+                }
+            },
+            {
+                id: 41,
+                question: "The last time we ____ dinner with them, they ____ for a new house.",
+                options: [
+                    { key: "A", text: "have had / looked" },
+                    { key: "B", text: "were having / have been looking" },
+                    { key: "C", text: "had / were looking" },
+                    { key: "D", text: "have / are looking" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Lần cuối cùng chúng tôi ăn tối cùng họ, họ đang tìm kiếm một ngôi nhà mới.",
+                    step2: "A. vừa ăn / đã tìm; B. đang ăn / đã đang tìm; C. đã ăn (quá khứ đơn) / đang tìm kiếm (quá khứ tiếp diễn); D. ăn / đang tìm.",
+                    step3: "Cấu trúc thời gian cố định: 'The last time + mệnh đề Quá khứ đơn' chỉ mốc thời điểm hành động xảy ra ngắn 'had'. Tại thời điểm ăn tối quá khứ đó, hành động tìm nhà của họ mang tính kéo dài, đang diễn tiến nên chia Quá khứ tiếp diễn 'were looking'. Chọn C.",
+                    step4: "Loại A, B, D vì cấu trúc khởi đầu 'The last time' bắt buộc mệnh đề đi liền sau phải thuộc trục quá khứ đơn."
+                }
+            },
+            {
+                id: 42,
+                question: "The whole family was busy. While the children ____ decorations, their father ____ up the Christmas tree.",
+                options: [
+                    { key: "A", text: "made / has been setting" },
+                    { key: "B", text: "have been making / has set" },
+                    { key: "C", text: "were making / was setting" },
+                    { key: "D", text: "have made / set" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Cả gia đình đều bận rộn. Trong khi những đứa trẻ đang làm đồ trang trí, bố của chúng đang dựng cây thông Noel lên.",
+                    step2: "A. đã làm / đã đang dựng; B. đã đang làm / đã dựng xong; C. đang làm / đang dựng (quá khứ song song); D. đã làm xong / đã dựng.",
+                    step3: "Động từ dẫn đề bối cảnh 'was busy' xác định toàn bộ câu chuyện nằm ở quá khứ. Liên từ 'While' chỉ ra hai hành động kéo dài, song hành xảy ra đồng thời cùng một lúc tại thời điểm quá khứ đó nên cả hai vế chia Quá khứ tiếp diễn: 'were making' và 'was setting'. Chọn C.",
+                    step4: "Loại A, B, D do dùng sai các biến thể hiện tại hoàn thành, không lột tả được không khí bận rộn diễn ra đồng thời."
+                }
+            },
+            {
+                id: 43,
+                question: "A: What’s on TV tonight? – B: Match of the day, Manchester United ____ South Melbourne.",
+                options: [
+                    { key: "A", text: "had played" },
+                    { key: "B", text: "were playing" },
+                    { key: "C", text: "are playing" },
+                    { key: "D", text: "have played" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "A: Có gì trên tivi tối nay thế? – B: Trận đấu trong ngày, Manchester United đá với South Melbourne.",
+                    step2: "A. đã chơi trước đó; B. đã đang chơi; C. sẽ chơi / đang đá theo lịch trình; D. đã chơi xong.",
+                    step3: "Câu hỏi hướng về lịch phát sóng chương trình tương lai 'tonight' (tối nay). Để diễn đạt một kế hoạch, lịch trình thể thao chắc chắn diễn ra theo lịch sắp xếp sẵn, ta dùng thì Hiện tại tiếp diễn mang ý nghĩa tương lai 'are playing'. Chọn C.",
+                    step4: "Loại A, B, D vì dùng các thì quá khứ hoặc hoàn thành, hoàn toàn vô lý khi nói về lịch phát sóng tương lai gần tối nay."
+                }
+            },
+            {
+                id: 44,
+                question: "Isn’t it strange that you ____ for Mark’s surprise party all week, but you ____ him a birthday present yet?",
+                options: [
+                    { key: "A", text: "are preparing / didn’t buy" },
+                    { key: "B", text: "have been preparing / haven’t bought" },
+                    { key: "C", text: "prepared / don’t buy" },
+                    { key: "D", text: "have prepared / aren’t buying" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Chẳng phải kỳ lạ sao khi cậu đã chuẩn bị cho bữa tiệc bất ngờ của Mark suốt cả tuần nay, nhưng cậu lại chưa mua quà sinh nhật cho cậu ấy sao?",
+                    step2: "A. đang chuẩn bị / đã không mua; B. đã và đang chuẩn bị liên tục / chưa từng mua quà; C. đã chuẩn bị / không mua; D. đã chuẩn bị xong / đang không mua.",
+                    step3: "Hành động chuẩn bị kéo dài liên tục suốt tuần chạm mốc hiện tại đi kèm dấu hiệu 'all week' chia Hiện tại hoàn thành tiếp diễn (have been preparing). Vế sau chứa trạng từ phủ định cuối câu 'yet' bắt buộc chia Hiện tại hoàn thành (haven't bought). Chọn B.",
+                    step4: "Loại A, C, D vì dùng sai cấu trúc nhận biết bắt buộc của cặp trạng từ song hành phổ biến 'all week' và 'yet'."
+                }
+            },
+            {
+                id: 45,
+                question: "While my parents ____ in the shopping centre, a thief ____ into their car for the radio.",
+                options: [
+                    { key: "A", text: "shopped / has broken" },
+                    { key: "B", text: "were shopping / broke" },
+                    { key: "C", text: "have shopped / breaks" },
+                    { key: "D", text: "are shopping / was breaking" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Trong khi bố mẹ tôi đang mua sắm ở trung tâm thương mại, một tên trộm đã đột nhập vào xe ô tô của họ để lấy trộm cái đài.",
+                    step2: "A. đã mua / vừa đột nhập; B. đang mua sắm (nền) / đã đột nhập chen ngang; C. đã mua xong / đột nhập; D. đang mua / đã đang đột nhập.",
+                    step3: "Mô tả một hành động đang diễn ra kéo dài thì bị một hành động ngắn khác bất ngờ chen ngang trong quá khứ. Hành động mua sắm làm nền chia Quá khứ tiếp diễn (were shopping), hành động tên trộm cạy xe chen ngang chia Quá khứ đơn (broke). Chọn B.",
+                    step4: "Loại A, C, D do lỗi phân bổ sai cấu trúc ngữ pháp giữa hành động bối cảnh kéo dài và hành động cắt ngang ngắn."
+                }
+            },
+            {
+                id: 46,
+                question: "When we ____ her, she ____ in the wardrobe.",
+                options: [
+                    { key: "A", text: "find / has hidden" },
+                    { key: "B", text: "are finding / is hiding" },
+                    { key: "C", text: "found / was hiding" },
+                    { key: "D", text: "have found / hid" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Khi chúng tôi tìm thấy cô ấy, cô ấy đang trốn ở trong tủ quần áo.",
+                    step2: "A. tìm thấy / đã trốn xong; B. đang tìm / đang trốn; C. đã tìm thấy (xen vào) / đang trốn sẵn (nền quá khứ); D. vừa tìm thấy / đã trốn.",
+                    step3: "Hành động cô ấy trốn sẵn bên trong tủ là hành động bối cảnh kéo dài đang xảy ra tại thời điểm đó nên chia Quá khứ tiếp diễn (was hiding). Hành động đột nhiên mở cửa tìm thấy chia Quá khứ đơn (found). Chọn C.",
+                    step4: "Loại A, B, D vì không sử dụng đúng cặp thì diễn tả mối quan hệ hành động đang diễn ra và hành động xen ngang quá khứ."
+                }
+            },
+            {
+                id: 47,
+                question: "I never ____ my temper on purpose, of course, but sometimes I just ____, though I always regret it afterwards.",
+                options: [
+                    { key: "A", text: "lose / explode" },
+                    { key: "B", text: "lost / am exploding" },
+                    { key: "C", text: "have been losing / exploding" },
+                    { key: "D", text: "have lost / was exploding" }
+                ],
+                correct: "A",
+                explanation: {
+                    step1: "Dĩ nhiên tôi không bao giờ cố ý mất bình tĩnh, nhưng đôi khi tôi cứ bùng nổ, dẫu cho tôi luôn hối hận về điều đó sau đó.",
+                    step2: "A. mất / bùng nổ (hiện tại đơn); B. đã mất / đang bùng nổ; C. đã đang mất / bùng nổ; D. đã mất xong / đã đang bùng nổ.",
+                    step3: "Câu văn xuất hiện hàng loạt trạng từ tần suất chỉ thói quen, bản chất tính cách lặp đi lặp lại cố định ở hiện tại: 'never', 'sometimes', 'always'. Do đó cả hai vị trí đều chia ở thì Hiện tại đơn: 'lose' và 'explode'. Chọn A.",
+                    step4: "Loại B, C, D do cố tình lồng ghép các cấu trúc quá khứ hoặc tiếp diễn sai bản chất diễn đạt thói quen cố định thường xuyên."
+                }
+            },
+            {
+                id: 48,
+                question: "Even though it ____ heavily at the time, they ____ home.",
+                options: [
+                    { key: "A", text: "has snowed / were driving" },
+                    { key: "B", text: "was snowing / drove" },
+                    { key: "C", text: "has been snowing / drive" },
+                    { key: "D", text: "snowed / are driving" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Mặc dù lúc đó tuyết đang rơi rất dày đặc, họ vẫn lái xe về nhà.",
+                    step2: "A. vừa rơi tuyết / đang lái xe; B. đang rơi tuyết (nền) / đã lái xe về (quá khứ đơn); C. đã đang rơi tuyết / lái xe; D. đã rơi tuyết / đang lái xe.",
+                    step3: "Có cụm từ thời điểm bối cảnh quá khứ xác định 'at the time' (vào lúc đó). Hành động thời tiết rơi tuyết đóng vai trò bối cảnh đang diễn ra liên tục chia Quá khứ tiếp diễn (was snowing). Hành động họ thực hiện lái xe xuyên qua chia Quá khứ đơn (drove). Chọn B.",
+                    step4: "Loại A, C, D vì chia sai sang hệ thống các thì hiện tại hoàn thành, vi phạm dấu hiệu nhận biết quá khứ của cụm 'at the time'."
+                }
+            },
+            {
+                id: 49,
+                question: "It’s been one week since the floods ____, but still aid workers ____ people.",
+                options: [
+                    { key: "A", text: "strike / were rescuing" },
+                    { key: "B", text: "were striking / have been rescuing" },
+                    { key: "C", text: "struck / are rescuing" },
+                    { key: "D", text: "have struck / rescue" }
+                ],
+                correct: "C",
+                explanation: {
+                    step1: "Đã được một tuần kể từ khi trận lũ lụt tấn công, nhưng các nhân viên cứu trợ vẫn đang tiếp tục giải cứu người dân.",
+                    step2: "A. tấn công / đã đang cứu; B. đã đang tấn công / đã và đang cứu; C. đã tấn công (quá khứ đơn) / đang giải cứu (hiện tại tiếp diễn); D. vừa tấn công / giải cứu.",
+                    step3: "Áp dụng cấu trúc thời gian cố định chuẩn mực: 'It has been + thời gian + since + mệnh đề Quá khứ đơn'. Do đó sau since chia quá khứ đơn (struck). Vế sau có trạng từ hiện tại duy trì 'still' nên chia Hiện tại tiếp diễn (are rescuing). Chọn C.",
+                    step4: "Loại A, B, D vì vi phạm cấu trúc ngữ pháp bất biến đi sau liên từ chỉ mốc khởi điểm quá khứ 'since'."
+                }
+            },
+            {
+                id: 50,
+                question: "In 1951, the people of the Gold Coast ____ for their own government and shortly afterwards, they ____ their country as Ghana.",
+                options: [
+                    { key: "A", text: "vote / are renaming" },
+                    { key: "B", text: "voted / renamed" },
+                    { key: "C", text: "have voted / were renaming" },
+                    { key: "D", text: "were voting / have renamed" }
+                ],
+                correct: "B",
+                explanation: {
+                    step1: "Vào năm 1951, người dân vùng Bờ Biển Vàng đã bỏ phiếu cho chính phủ của riêng họ và ngay sau đó, họ đã đổi tên đất nước của mình thành Ghana.",
+                    step2: "A. bỏ phiếu / đang đổi tên; B. đã bỏ phiếu / đã đổi tên (quá khứ đơn chuỗi liên tiếp); C. vừa bỏ phiếu / đã đang đổi tên; D. đã đang bỏ phiếu / vừa đổi tên.",
+                    step3: "Mốc lịch sử xác định rất rõ ràng 'In 1951' biểu thị chuỗi các hành động đã hoàn tất trọn vẹn trong lịch sử. Hai hành động diễn ra liên tiếp nối đuôi nhau (bỏ phiếu -> đổi tên nước) đều phải chia ở thì Quá khứ đơn: 'voted' và 'renamed'. Chọn B.",
+                    step4: "Loại A, C, D vì lồng ghép các biến thể hiện tại, tiếp diễn làm phá vỡ nguyên tắc kể chuyện chuỗi sự kiện lịch sử cố định."
+                }
+            }
+        ];
+
+        let userAnswers = {};
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                if (type === 'correct') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(120, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch(e) {}
+        }
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            confettiParticles = [];
+            const colors = ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675', '#00D26A'];
+            for(let i=0; i<60; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: Math.random() * 4 - 2,
+                    speedY: Math.random() * 4 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2
+                });
+            }
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+            confettiParticles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+                if (p.y < canvas.height) active = true;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            });
+            if (active) requestAnimationFrame(animateConfetti);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = "";
+
+            quizData.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "card";
+                card.id = `card-${q.id}`;
+
+                let html = `<div class="question-text"><strong>Câu ${index + 1}:</strong> ${q.question}</div>`;
+                
+                let shuffledOptions = [...q.options];
+                shuffleArray(shuffledOptions);
+
+                html += `<div class="options-container">`;
+                shuffledOptions.forEach(opt => {
+                    html += `
+                        <button class="option-btn" id="opt-${q.id}-${opt.key}" onclick="checkAnswer(${q.id}, '${opt.key}', '${q.correct}')">
+                            ${opt.key}. ${opt.text}
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `
+                    <div class="explanation-box" id="explain-${q.id}">
+                        <div class="explanation-title">🌟 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                        <div class="explanation-step"><strong>Bước 1 - Dịch nghĩa câu:</strong> ${q.explanation.step1}</div>
+                        <div class="explanation-step"><strong>Bước 2 - Ý nghĩa 4 đáp án:</strong> ${q.explanation.step2}</div>
+                        <div class="explanation-step"><strong>Bước 3 - Tại sao đáp án này ĐÚNG:</strong> ${q.explanation.step3}</div>
+                        <div class="explanation-step"><strong>Bước 4 - Tại sao các đáp án khác SAI:</strong> ${q.explanation.step4}</div>
+                    </div>
+                `;
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(questionId, selectedKey, correctKey) {
+            if (userAnswers[questionId] !== undefined) return;
+
+            userAnswers[questionId] = (selectedKey === correctKey);
+            const card = document.getElementById(`card-${questionId}`);
+            const selectedBtn = document.getElementById(`opt-${questionId}-${selectedKey}`);
+            const correctBtn = document.getElementById(`opt-${questionId}-${correctKey}`);
+
+            if (selectedKey === correctKey) {
+                selectedBtn.classList.add('correct');
+                playSound('correct');
+                triggerConfetti();
+            } else {
+                selectedBtn.classList.add('wrong');
+                if (correctBtn) correctBtn.classList.add('correct');
+                card.classList.add('shake-animation');
+                playSound('wrong');
+                setTimeout(() => { card.classList.remove('shake-animation'); }, 500);
+            }
+
+            document.getElementById(`explain-${questionId}`).style.display = "block";
+        }
+
+        function submitQuiz() {
+            let correctCount = 0;
+            const totalQuestions = quizData.length;
+
+            quizData.forEach(q => {
+                if (userAnswers[q.id] === true) correctCount++;
+            });
+
+            const scorePercentage = (correctCount / totalQuestions) * 100;
+            let comment = "";
+
+            if (scorePercentage < 50) {
+                comment = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 60 && scorePercentage <= 80) {
+                comment = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (scorePercentage >= 90) {
+                comment = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+            } else {
+                comment = "Con đã có sự tiến bộ rất cố gắng rồi, đọc kỹ lại các câu sai để học cấu trúc mới con nhé!";
+            }
+
+            document.getElementById('modal-score-text').innerText = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('modal-comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = "flex";
+            
+            if (scorePercentage >= 60) triggerConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = "none";
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
